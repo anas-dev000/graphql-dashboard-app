@@ -4,14 +4,16 @@ import mongoose from "mongoose";
 import { schema } from "./schema.js";
 import { companyLoader, usersByCompanyLoader } from "./loaders/loaders.js";
 import cors from "cors";
+import dotenv from "dotenv";
+dotenv.config();
 
 const app = express();
 app.use(cors());
 // connect MongoDB
-mongoose.connect("mongodb://localhost:27017/testdb")
+mongoose
+  .connect(process.env.MONGODB_URI)
   .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.error(err));
-
+  .catch((err) => console.error(err));
 // GraphQL endpoint
 // NOTE: here we pass loader instances in context (same style as lecture)
 app.use(
@@ -26,7 +28,8 @@ app.use(
     },
   }))
 );
+const PORT = process.env.PORT || 4000;
 
-app.listen(4000, () => {
-  console.log("Server running on http://localhost:4000/graphql");
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}/graphql`);
 });
